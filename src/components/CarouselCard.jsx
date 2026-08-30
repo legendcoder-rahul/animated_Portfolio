@@ -3,9 +3,9 @@ import TextReveal from "./TextReveal";
 import { useRef, useEffect } from "react";
 import useViewTransition from "@/hooks/useViewTransition";
 
-const CARD_W = 400;
-const CARD_H = 520;
-const SCALE = 1.35;
+const CARD_W = 240;
+const CARD_H = 300;
+const SCALE = 1.2;
 
 const CarouselCard = ({ project, isActive, onHoverStart }) => {
   const cardRef = useRef(null);
@@ -16,6 +16,15 @@ const CarouselCard = ({ project, isActive, onHoverStart }) => {
   const titleRef = useRef(null);
 
   useEffect(() => {
+    const getResponsiveDimensions = () => {
+      if (typeof window === "undefined") return { width: CARD_W, height: CARD_H };
+      if (window.innerWidth < 640) return { width: 180, height: 240 };
+      if (window.innerWidth < 1024) return { width: 220, height: 280 };
+      return { width: CARD_W, height: CARD_H };
+    };
+
+    const { width, height } = getResponsiveDimensions();
+
     if (isFirstRender.current) {
       isFirstRender.current = false;
       if (!isActive) return;
@@ -23,8 +32,8 @@ const CarouselCard = ({ project, isActive, onHoverStart }) => {
 
     if (isActive) {
       gsap.to(cardRef.current, {
-        width: CARD_W * SCALE,
-        height: CARD_H * SCALE,
+        width: width * SCALE,
+        height: height * SCALE,
         duration: 0.4,
         ease: "power3.out",
         overwrite: "auto",
@@ -41,8 +50,8 @@ const CarouselCard = ({ project, isActive, onHoverStart }) => {
       titleRef.current?.play();
     } else {
       gsap.to(cardRef.current, {
-        width: CARD_W,
-        height: CARD_H,
+        width,
+        height,
         duration: 0.25,
         ease: "power3.out",
         overwrite: "auto",
@@ -78,7 +87,7 @@ const CarouselCard = ({ project, isActive, onHoverStart }) => {
         overflow: "visible",
         cursor: "pointer",
       }}
-      className="relative bg-red-300"
+      className="relative rounded-[1.25rem] border border-black/10 bg-white shadow-sm"
     >
       {/* Title Panel */}
 

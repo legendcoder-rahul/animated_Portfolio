@@ -2,11 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import CarouselCard from "./CarouselCard";
 import gsap from "@/libs/gsap";
+import SectionHeader from "./SectionHeader";
 
-const CARD_W = 400;
-const CARD_H = 520;
-const SCALE = 1.35;
-const CARD_GAP = 27;
+const CARD_W = 240;
+const CARD_H = 300;
+const SCALE = 1.2;
+const CARD_GAP = 24;
 
 const DURATION = 25;
 
@@ -18,7 +19,14 @@ const InfiniteCarousel = ({ projects }) => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
   useEffect(() => {
-    const singleWidth = projects.length * (CARD_W + CARD_GAP);
+    const getResponsiveCardWidth = () => {
+      if (typeof window === "undefined") return CARD_W;
+      if (window.innerWidth < 640) return 180;
+      if (window.innerWidth < 1024) return 220;
+      return CARD_W;
+    };
+
+    const singleWidth = projects.length * (getResponsiveCardWidth() + CARD_GAP);
 
     tweenRef.current = gsap.to(trackRef.current, {
       x: -singleWidth,
@@ -43,30 +51,41 @@ const InfiniteCarousel = ({ projects }) => {
   };
 
   return (
-    <div
-      style={{
-        padding: `${TRACK_H * 0.5}px 0 24px`,
-      }}
-      className="overflow-hidden"
-      onMouseLeave={handleMouseLeaveTrack}
-    >
+    <div className="bg-[var(--color-bg)] text-[var(--color-text)] pt-16 md:pt-24">
+
+      {/* Section Header */}
+      <SectionHeader
+        label="All Projects"
+        title="Explore More"
+        subtitle="Browse through all my projects — hover to pause, click to explore."
+        number={`0${projects.length}`}
+      />
+
       <div
-        ref={trackRef}
         style={{
-          gap: `${CARD_GAP}px`,
-          width: "max-content",
-          height: `${TRACK_H}px`,
+          padding: `${TRACK_H * 0.5}px 0 24px`,
         }}
-        className="track flex items-center "
+        className="overflow-hidden px-2 sm:px-4"
+        onMouseLeave={handleMouseLeaveTrack}
       >
-        {doubled.map((project, i) => (
-          <CarouselCard
-            key={i}
-            project={project}
-            isActive={hoveredIndex === i}
-            onHoverStart={() => handleMouseEnterCard(i)}
-          />
-        ))}
+        <div
+          ref={trackRef}
+          style={{
+            gap: `${CARD_GAP}px`,
+            width: "max-content",
+            height: `${TRACK_H}px`,
+          }}
+          className="track flex items-center"
+        >
+          {doubled.map((project, i) => (
+            <CarouselCard
+              key={i}
+              project={project}
+              isActive={hoveredIndex === i}
+              onHoverStart={() => handleMouseEnterCard(i)}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

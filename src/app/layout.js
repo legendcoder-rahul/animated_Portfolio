@@ -1,6 +1,7 @@
 
 import { Inter, JetBrains_Mono } from "next/font/google";
 import SmoothScroller from "@/components/SmoothScroller";
+import Providers from "@/components/Providers";
 import "./globals.css";
 
 const inter = Inter({
@@ -27,9 +28,11 @@ export default function RootLayout({ children }) {
       className={`h-full antialiased ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-full flex flex-col">
-        <SmoothScroller>
-          {children}
-        </SmoothScroller>
+        <Providers>
+          <SmoothScroller>
+            {children}
+          </SmoothScroller>
+        </Providers>
       </body>
     </html>
   );
